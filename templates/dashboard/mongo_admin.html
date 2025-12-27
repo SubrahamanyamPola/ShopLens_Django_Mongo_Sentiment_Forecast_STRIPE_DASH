@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>MongoDB Admin Dashboard</h4>
+<div class="row g-3 mb-3">
+  {% for k,v in counts.items %}
+  <div class="col-6 col-md-3">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <strong>{{ k|title }}</strong><span class="badge bg-primary">{{ v }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h6>Orders by Status</h6>
+        <canvas id="statusChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h6>Monthly Sales (from Orders)</h6>
+        <canvas id="monthlyChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const statusData = {{ status_data|safe }};
+new Chart(document.getElementById('statusChart'), {
+  type: 'doughnut',
+  data: {
+    labels: statusData.map(s => s._id||'unknown'),
+    datasets: [{ data: statusData.map(s => s.count) }]
+  }
+});
+const monthly = {{ monthly|safe }};
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'line',
+  data: {
+    labels: monthly.map(m => m._id),
+    datasets: [{ label: '€', data: monthly.map(m => m.sum) }]
+  },
+  options: { scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

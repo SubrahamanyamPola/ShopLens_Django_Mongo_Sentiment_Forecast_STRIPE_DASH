@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Sales Forecast</h4>
+<div class="card">
+  <div class="card-body">
+    <canvas id="forecastChart" height="280"></canvas>
+  </div>
+</div>
+<script>
+const hist = {{ history|safe }};  // list of [date, value]
+const fc = {{ forecast|safe }};    // list of [date, value]
+const labels = hist.map(h => h[0]).concat(fc.map(f => f[0]));
+const values = hist.map(h => h[1]).concat(fc.map(f => f[1]));
+new Chart(document.getElementById('forecastChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{ label: 'Sales', data: values }]
+  },
+  options: { responsive: true, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

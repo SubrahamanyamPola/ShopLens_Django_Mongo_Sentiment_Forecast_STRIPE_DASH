@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="alert alert-warning">
+  <h4>Payment canceled</h4>
+  <p>Your Stripe checkout was canceled for order #{{ order.id }}.</p>
+  <a class="btn btn-outline-secondary" href="/orders/checkout/">Back to Checkout</a>
+</div>
+{% endblock %}

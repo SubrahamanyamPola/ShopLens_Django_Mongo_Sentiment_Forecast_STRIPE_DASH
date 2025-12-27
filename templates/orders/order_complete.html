@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="alert alert-success">
+  <h4 class="alert-heading">Order placed!</h4>
+  <p>Your order #{{ order.id }} has been placed. Total: €{{ order.total_amount }}</p>
+  <hr/><a class="btn btn-outline-primary" href="/orders/track/{{ order.id }}/">Track Order</a>
+</div>
+{% endblock %}

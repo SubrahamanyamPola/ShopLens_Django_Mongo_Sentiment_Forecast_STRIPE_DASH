@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">
+  {% if category %}{{ category.name }}{% else %}Search results{% if query %} for "<em>{{ query }}</em>"{% endif %}{% endif %}
+</h4>
+<div class="row g-3">
+  {% for p in products %}
+  <div class="col-12 col-md-3">
+    <div class="card h-100">
+      {% if p.image_url %}<img src="{{ p.image_url }}" class="card-img-top" alt="{{ p.name }}">{% endif %}
+      <div class="card-body d-flex flex-column">
+        <h6 class="card-title">{{ p.name }}</h6>
+        <p class="card-text text-muted mt-auto">€{{ p.price }}</p>
+        <a class="btn btn-primary w-100" href="/p/{{ p.slug }}/">View</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><em>No products found.</em></div>
+  {% endfor %}
+</div>
+{% endblock %}

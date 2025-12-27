@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="p-4 bg-light rounded shadow-sm">
+      <h2 class="mb-0">Discover great products</h2>
+      <small class="text-muted">Categories, search, sentiment, forecasting — all in one.</small>
+    </div>
+  </div>
+</div>
+
+<h4 class="mb-3">Categories</h4>
+<div class="row g-3 mb-4">
+  {% for c in categories %}
+  <div class="col-6 col-md-3">
+    <a class="text-decoration-none" href="/c/{{ c.slug }}/">
+      <div class="card h-100">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ c.name }}</h5>
+          <p class="card-text text-muted">{{ c.n }} products</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% empty %}
+  <div class="col-12">No categories.</div>
+  {% endfor %}
+</div>
+
+<h4 class="mb-3">Latest</h4>
+<div class="row g-3">
+  {% for p in latest %}
+  <div class="col-12 col-md-3">
+    <div class="card h-100">
+      {% if p.image_url %}<img src="{{ p.image_url }}" class="card-img-top" alt="{{ p.name }}">{% endif %}
+      <div class="card-body">
+        <h6 class="card-title">{{ p.name }}</h6>
+        <p class="card-text text-muted">€{{ p.price }}</p>
+        <a class="btn btn-primary w-100" href="/p/{{ p.slug }}/">View</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

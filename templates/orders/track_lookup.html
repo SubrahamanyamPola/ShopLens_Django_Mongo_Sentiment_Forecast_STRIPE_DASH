@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h4>Track your order</h4>
+    <p class="text-muted">Enter the Order ID to see current status.</p>
+    {% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+    <form method="post" class="row g-2">
+      {% csrf_token %}
+      <div class="col-md-4">
+        <input class="form-control" name="order_id" placeholder="e.g. 123" required>
+      </div>
+      <div class="col-md-3">
+        <button class="btn btn-primary">Track</button>
+      </div>
+    </form>
+    <hr/>
+    <p class="text-muted small mb-0">
+      Tip: after checkout, we link directly to tracking from your confirmation page.
+      Staff users can track any order; other users see only their own.
+    </p>
+  </div>
+</div>
+{% endblock %}

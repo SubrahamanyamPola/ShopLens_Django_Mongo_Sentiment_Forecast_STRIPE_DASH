@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Login</h4>
+<form method="post" class="card p-3">{% csrf_token %}
+  <div class="mb-2"><label class="form-label">Username</label>{{ form.username }}</div>
+  <div class="mb-2"><label class="form-label">Password</label>{{ form.password }}</div>
+  <button class="btn btn-primary">Login</button>
+</form>
+{% endblock %}

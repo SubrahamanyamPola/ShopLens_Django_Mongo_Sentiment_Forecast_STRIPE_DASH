@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}ShopLens Admin{% endblock %}
+
+{% block branding %}
+<h1 id="site-name" style="display:flex;align-items:center;gap:12px;">
+  <span>🛍️ ShopLens Admin</span>
+  <a href="/" target="_blank" style="font-size:.8rem;font-weight:600;color:#ffe08a;">View Store</a>
+  <a href="/admin-mongo/" target="_blank" style="font-size:.8rem;font-weight:600;color:#a5e2ff;">Mongo Dashboard</a>
+  <a href="/analytics/forecast/" target="_blank" style="font-size:.8rem;font-weight:600;color:#b5f7c8;">Store Forecast</a>
+</h1>
+{% endblock %}
+
+{% block extrastyle %}
+<style>
+/* subtle dark tweak for default admin */
+:root{
+  --brand-bg: #0d1323;
+  --brand-border: rgba(255,255,255,.08);
+}
+#header{
+  background: linear-gradient(90deg, #0d1323, #111b34);
+  border-bottom: 1px solid var(--brand-border);
+}
+#site-name a, #site-name span{ color:#ffd166 !important; }
+#user-tools{ color:#e9eefb; }
+</style>
+{% endblock %}

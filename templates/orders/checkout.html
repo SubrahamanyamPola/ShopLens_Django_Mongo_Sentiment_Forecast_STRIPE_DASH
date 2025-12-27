@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Checkout</h4>
+
+<form method="post" class="card p-3">
+  {% csrf_token %}
+
+  <div class="row g-2">
+    <div class="col-md-6">
+      <label class="form-label">Address Line 1</label>
+      <input class="form-control" name="line1" value="123 Demo St" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">City</label>
+      <input class="form-control" name="city" value="Dublin" required>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Country</label>
+      <input class="form-control" name="country" value="Ireland" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Postal Code</label>
+      <input class="form-control" name="postal_code" value="D01" required>
+    </div>
+  </div>
+
+  <hr/>
+
+  <h6>Payment</h6>
+  <p class="text-muted mb-3">
+    Choose either the demo checkout (no card details) or Stripe test checkout (uses Stripe’s test mode).
+  </p>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary">Place Order (Demo)</button>
+    <a class="btn btn-warning" href="/orders/stripe/checkout/">Pay with Card (Stripe Test)</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>My Account</h4>
+<p>Welcome, <strong>{{ request.user.username }}</strong></p>
+<a class="btn btn-outline-secondary" href="/orders/track/1/">Example: Track order #1</a>
+{% endblock %}
